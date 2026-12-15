@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile</title>
+<style>
+    body {
+        font-family: "Tahoma", sans-serif;
+        background-color: #f5f0ff;
+        color: #4a3f6b;
+        margin: 0;
+        padding: 30px 15px;
+    }
+
+    .box {
+        max-width: 550px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border: 3px solid #d5c2f7;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 6px 15px rgba(167, 139, 250, 0.15);
+    }
+
+    .profile-header {
+        text-align: center;
+        background-color: #efe7ff;
+        border-radius: 15px;
+        padding: 22px 20px;
+        margin-bottom: 20px;
+    }
+
+    .profile-img {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        border: 3px solid #b39ddb;
+        margin-bottom: 12px;
+        object-fit: cover;
+    }
+
+    h1 {
+        margin: 0 0 6px 0;
+        font-size: 23px;
+        color: #5e35b1;
+    }
+
+    .thai-name {
+        margin: 0 0 10px 0;
+        font-size: 17px;
+        font-weight: bold;
+        color: #7e57c2;
+    }
+
+    .subtitle {
+        margin: 0;
+        font-size: 13px;
+        color: #4a3f6b;
+        line-height: 1.4;
+    }
+
+    h2 {
+        font-size: 17px;
+        color: #673ab7;
+        background-color: #f3ecff;
+        padding: 8px 14px;
+        border-radius: 10px;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .section-box {
+        border: 2px solid #e6d9fc;
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 15px;
+        background-color: #fcfaff;
+        line-height: 1.6;
+    }
+
+    ul {
+        margin: 6px 0 0 0;
+        padding-left: 20px;
+    }
+
+    li {
+        margin-bottom: 6px;
+    }
+
+    .tech-tag {
+        display: inline-block;
+        background-color: #efe7ff;
+        color: #673ab7;
+        border: 1px solid #d5c2f7;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        margin: 3px;
+        font-weight: bold;
+    }
+
+    .bottom-right-area {
+        text-align: right;
+        margin-top: 15px;
+    }
+
+    .subtle-btn {
+        background-color: #f3ecff;
+        color: #7e57c2;
+        border: 1.5px solid #d5c2f7;
+        padding: 6px 14px;
+        font-size: 13px;
+        font-weight: normal;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .subtle-btn:hover {
+        background-color: #e6d9fc;
+    }
+
+    .back-btn {
+        background-color: #f3ecff;
+        color: #673ab7;
+        border: 1.5px solid #d5c2f7;
+        padding: 8px 16px;
+        font-size: 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-bottom: 15px;
+    }
+
+    .back-btn:hover {
+        background-color: #e6d9fc;
+    }
+
+    .btn-area {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .send-btn {
+        background-color: #b39ddb;
+        color: #ffffff;
+        border: none;
+        padding: 12px 28px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+
+    .send-btn:hover {
+        background-color: #9575cd;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin-top: 12px;
+        margin-bottom: 5px;
+        color: #5e35b1;
+    }
+
+    input[type="text"],
+    textarea {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #d5c2f7;
+        border-radius: 10px;
+        background-color: #fcfaff;
+        color: #4a3f6b;
+        box-sizing: border-box;
+        font-family: "Tahoma", sans-serif;
+    }
+
+    .notice-msg {
+        text-align: center;
+        margin-top: 12px;
+        font-size: 14px;
+        font-weight: bold;
+        color: #c62828;
+        min-height: 20px;
+    }
+
+    .popup-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(74, 63, 107, 0.35);
+        z-index: 999;
+        text-align: center;
+    }
+
+    .popup-box {
+        background-color: #ffffff;
+        border: 3px solid #d5c2f7;
+        border-radius: 20px;
+        padding: 25px 30px;
+        width: 300px;
+        max-width: 85%;
+        margin: 180px auto 0 auto;
+        box-shadow: 0 10px 25px rgba(94, 53, 177, 0.25);
+    }
+
+    .popup-title {
+        font-size: 19px;
+        font-weight: bold;
+        color: #5e35b1;
+        margin-bottom: 10px;
+    }
+
+    .popup-text {
+        font-size: 15px;
+        color: #4a3f6b;
+        margin-bottom: 20px;
+    }
+</style>
+
+<script type="text/javascript">
+    function openContactPage() {
+        document.getElementById("profilePage").style.display = "none";
+        document.getElementById("contactPage").style.display = "block";
+    }
+
+    function backToProfilePage() {
+        document.getElementById("contactPage").style.display = "none";
+        document.getElementById("profilePage").style.display = "block";
+    }
+
+    function isValidEmail(email) {
+        var atIndex = email.indexOf("@");
+        var dotIndex = email.lastIndexOf(".");
+        if (atIndex < 1) {
+            return false;
+        }
+        if (dotIndex <= atIndex + 1 || dotIndex === email.length - 1) {
+            return false;
+        }
+        return true;
+    }
+
+    function openSuccessPopup() {
+        document.getElementById("successPopup").style.display = "block";
+    }
+
+    function closeSuccessPopup() {
+        document.getElementById("successPopup").style.display = "none";
+    }
+
+    function submitForm() {
+        var name = document.getElementById("userName").value.trim();
+        var email = document.getElementById("userEmail").value.trim();
+        var message = document.getElementById("userMessage").value.trim();
+        var notice = document.getElementById("noticeText");
+
+        if (name === "" || email === "" || message === "") {
+            notice.innerHTML = "กรุณาใส่ข้อมูลให้ครบถ้วน";
+            return;
+        }
+
+        if (!isValidEmail(email)) {
+            notice.innerHTML = "กรุณาพิมพ์อีเมลให้ถูกต้อง";
+            return;
+        }
+
+        notice.innerHTML = "";
+        document.getElementById("userName").value = "";
+        document.getElementById("userEmail").value = "";
+        document.getElementById("userMessage").value = "";
+        openSuccessPopup();
+    }
+</script>
+</head>
+<body>
+
+    <div id="profilePage" class="box">
+        <div class="profile-header">
+            <img src="photo.jpg" alt="Profile Picture" class="profile-img">
+            <h1>Aksaraphak Oungsawad</h1>
+            <p class="thai-name">อัคษราภัค อึ้งสวัสดิ์</p>
+            <p class="subtitle">สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</p>
+        </div>
+
+        <div class="section-box">
+            <h2>เกี่ยวกับฉัน</h2>
+            <p>
+             นักศึกษาสาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี 
+             มีความสนใจด้านการพัฒนาเว็บไซต์ทั้งส่วนหน้าบ้านและหลังบ้าน (Fullstack Development) รวมถึงการออกแบบฐานข้อมูลและ UI/UX ชอบทดลองทำระบบจริงเพื่อฝึกฝนทักษะ 
+            และพร้อมเรียนรู้สิ่งใหม่ๆ อยู่เสมอ
+</p>
+        </div>
+
+        <div class="section-box">
+            <h2>ทักษะ &amp; เครื่องมือ</h2>
+            <div style="margin-top: 8px;">
+                <span class="tech-tag">HTML5 / CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">PHP</span>
+                <span class="tech-tag">MySQL / SQL</span>
+                <span class="tech-tag">System Analysis</span>
+                <span class="tech-tag">Database Design</span>
+                <span class="tech-tag">UI/UX Design</span>
+                <span class="tech-tag">Git / GitHub</span>
+                <span class="tech-tag">Figma</span>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <h2>โปรเจกต์ที่สนใจ &amp; เคยพัฒนา</h2>
+            <ul>
+                <li><b>Web Application &amp; Frontend:</b> ฝึกพัฒนาเว็บไซต์และระบบจัดการข้อมูลพื้นฐาน</li>
+                <li><b>Database &amp; Analysis:</b> ออกแบบฐานข้อมูลระบบและเขียน Flow / ER Diagram</li>
+                <li><b>UI/UX Design:</b> ออกแบบหน้าตาเว็บไซต์ (Wireframe &amp; Prototype) ด้วย Figma</li>
+            </ul>
+        </div>
+
+        <div class="section-box">
+            <h2>การศึกษา</h2>
+            <p>
+                <b>ระดับปริญญาตรี สาขาวิทยาการคอมพิวเตอร์</b><br>
+                คณะวิทยาศาสตร์และเทคโนโลยี<br>
+                มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT)
+            </p>
+        </div>
+
+        <div class="bottom-right-area">
+            <button class="subtle-btn" onclick="openContactPage()">ติดต่อฉัน</button>
+        </div>
+    </div>
+
+    <div id="contactPage" class="box" style="display: none;">
+        <button class="back-btn" onclick="backToProfilePage()">ย้อนกลับ</button>
+
+        <div class="profile-header">
+            <h1>ติดต่อฉัน</h1>
+            <p class="subtitle">กรอกข้อมูลด้านล่างเพื่อส่งข้อความหาฉันได้เลย</p>
+        </div>
+
+        <label>ชื่อของคุณ:</label>
+        <input type="text" id="userName" placeholder="กรอกชื่อของคุณ...">
+
+        <label>อีเมล:</label>
+        <input type="text" id="userEmail" placeholder="เช่น name@example.com">
+
+        <label>ข้อความ:</label>
+        <textarea id="userMessage" rows="4" placeholder="พิมพ์ข้อความที่ต้องการติดต่อ..."></textarea>
+
+        <div class="btn-area">
+            <button class="send-btn" onclick="submitForm()">ส่งข้อความ</button>
+        </div>
+
+        <div id="noticeText" class="notice-msg"></div>
+    </div>
+
+    <div id="successPopup" class="popup-overlay">
+        <div class="popup-box">
+            <div class="popup-title">สำเร็จ</div>
+            <div class="popup-text">ส่งข้อมูลสำเร็จแล้ว</div>
+            <button class="send-btn" onclick="closeSuccessPopup()">ตกลง</button>
+        </div>
+    </div>
+
+</body>
+</html>
