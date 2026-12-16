@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS Page</title>
+<script src="04_JSLab.js"></script>
+<script type="text/javascript">
+    var a = 10;
+    const b = 20;
+    let c = 30;
+
+    a = 20;
+    b = 30;
+
+    if(true) {
+        let c = 40;
+        console.log("Inside block: " +c);
+    }
+    alert("Outside block: " +c);    
+
+    if(true) {
+        let a = 40;
+        console.log("Inside block: " +a);
+    }
+    alert("Outside block: " +a);
+
+    let num = 10;
+    let str = "Hello";
+    let isTrue = true;
+    letobj = { name: "john" , age:30 };
+    let arr = [1,2,3] //Array
+
+    //alert(obj.[name]);
+    //alert(obj.["name"]);
+    //alert(arr[0]);
+
+    //comment control k+c comment out control k+u 
+    // let x = 10;
+    // let y = 5;
+    // alert(x+y);
+
+    // if (x>y) {
+    //     alert("x is greater than y");
+    // } else {
+    //     alert("x is not greater than y");
+    // }
+
+    // alert("x is greater than y");
+
+// } else {
+
+//     alert("x is not greater than y");
+
+// }
+
+function performOperation() {
+    const operand1 = parseFloat(document.getElementById("operand1").value);
+    const operand2 = parseFloat(document.getElementById("operand2").value);
+    const operation = document.getElementById("operation").value;
+
+    let result;
+    switch (operation) {
+        case "add":
+            result = operand1 + operand2;
+            break;
+        case "subtract":
+            result = operand1 - operand2;
+            break;
+        case "multiply":
+            result = operand1 * operand2;
+            break;
+        case "divide":
+            if (operand2 !== 0) {
+                result = operand1 / operand2;
+            } else {
+                alert("Cannot divide by zero");
+                return;
+            }
+            break;
+        default:
+            alert("Invalid operation");
+            return;
+    }
+
+    document.getElementById("result").value = result;
+    document.getElementById("calculateHistory").innerHTML +=
+        "<p>" + operand1 + " " + operation + " " + operand2 + " = " + result + "</p>";
+
+    var historyDiv = document.getElementById("calculateHistory");
+    if (result > 0) {
+        if (historyDiv.classList.contains("history-entryN")) {
+            historyDiv.classList.remove("history-entryN");
+        }
+        historyDiv.classList.add("history-entryP");
+    } else {
+        if (historyDiv.classList.contains("history-entryP")) {
+            historyDiv.classList.remove("history-entryP");
+        }
+        historyDiv.classList.add("history-entryN");
+    }
+}
+
+function echoMessage() {
+    const message = document.getElementById("message").value;
+    const numberOfEchoes
+        = parseInt(document.getElementById("numberOfEchoes").value);
+
+    for (let i = 0; i < numberOfEchoes; i++) {
+        alert(i + ":" + message);
+    }
+}
+</script>
+</head>
+<body>
+    <input type="number" id="operand1" placeholder="Enter first number">
+    &nbsp;
+    <select id="operation">
+        <option value="add">+</option>
+        <option value="subtract">-</option>
+        <option value="multiply">*</option>
+        <option value="divide">/</option>
+    </select>
+
+    &nbsp;
+
+    <input type="number" id="operand2" placeholder="Enter second number">
+
+    <button onclick="performOperation()">calculate</button>
+
+    <br/><br/>
+    <input type="text" id="result" placeholder="Result will be shown here" readonly />
+    <br/>
+    <br/>
+    <div>
+        <input type="text" id="message" placeholder="Enter message">
+        &nbsp;
+        <input type="number" id="numberOfEchoes" placeholder="Enter number of echoes">
+        &nbsp;
+        <button onclick="echoMessage()">Echo</button>
+    </div>
+</body>
+</html>
